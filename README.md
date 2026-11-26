@@ -500,7 +500,7 @@ iptables -t mangle -A POSTROUTING -o $WAN -p tcp --tcp-flags SYN,RST SYN -j TCPM
 
 两条路线，二选一：
 
-**A. UA3F（NFQUEUE，轻量）**
+**A. UA3F（NFQUEUE，功能完善，推荐）**
 
 ```bash
 opkg update && opkg install ua3f
@@ -509,7 +509,7 @@ uci set ua3f.custom_ua.custom='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWe
 uci commit ua3f && /etc/init.d/ua3f restart
 ```
 
-**B. [UAmask（笔者所用）](https://github.com/Zesuy/UA-Mask) / 其它 TPROXY 中转（可同时完成 L3）**
+**B. [UAmask（笔者所用，较 UA3F 而言不完善。因为懒得重新给路由器刷固件换UA3F，才用的这个，笔者调试过程中改了许多源码）](https://github.com/Zesuy/UA-Mask) / 其它 TPROXY 中转（可同时完成 L3）**
 
 它能终结 TCP 并重写 UA，顺带把 HTTPS 盲转发，等于 4.7 和 4.3 一起做了。
 
